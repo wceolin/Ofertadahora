@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://yawohrfeyfxypvzvycec.supabase.co/auth/v1",
+    "accepted_audiences": ["authenticated"]
+  },
+  "mcp": {
+    "server": {
+      "name": "ofertas-da-hora",
+      "version": "0.1.0",
+      "title": "Ofertas da Hora"
+    },
+    "tools": [
+      {
+        "name": "listar_ofertas",
+        "title": "Listar ofertas",
+        "description": "Lista os anúncios/ofertas do Ofertas da Hora, com filtro opcional por categoria, texto e status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "categoria": {
+              "type": "string",
+              "description": "Filtra por categoria exata, ex: Tecnologia."
+            },
+            "busca": {
+              "type": "string",
+              "description": "Texto buscado no título da oferta."
+            },
+            "apenas_ativas": {
+              "type": "boolean",
+              "description": "Padrão true: retorna só ofertas ativas."
+            },
+            "limite": {
+              "type": "integer",
+              "description": "Máximo de ofertas retornadas (padrão 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "criar_oferta",
+        "title": "Criar oferta",
+        "description": "Cria um novo anúncio/oferta. Requer conta de administrador do app; caso contrário o banco recusa.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "titulo": {
+              "type": "string",
+              "description": "Título da oferta."
+            },
+            "link": {
+              "type": "string",
+              "description": "Link de afiliado (URL completa)."
+            },
+            "preco": {
+              "type": "string",
+              "description": "Preço exibido, ex: R$ 99,90."
+            },
+            "categoria": {
+              "type": "string",
+              "description": "Categoria, ex: Tecnologia."
+            },
+            "descricao": {
+              "type": "string"
+            },
+            "cupom": {
+              "type": "string",
+              "description": "Código de cupom exibido no card."
+            },
+            "selo": {
+              "type": "string",
+              "description": "Selo: Oferta, Mais vendido, Promoção ou Novo."
+            },
+            "destaque": {
+              "type": "boolean",
+              "description": "Se aparece no carrossel de destaques."
+            },
+            "ativo": {
+              "type": "boolean",
+              "description": "Padrão true."
+            }
+          },
+          "required": ["titulo", "link"],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "atualizar_oferta",
+        "title": "Atualizar oferta",
+        "description": "Atualiza campos de um anúncio existente pelo id. Requer conta de administrador do app.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "ID da oferta."
+            },
+            "titulo": {
+              "type": "string"
+            },
+            "link": {
+              "type": "string"
+            },
+            "preco": {
+              "type": "string"
+            },
+            "categoria": {
+              "type": "string"
+            },
+            "descricao": {
+              "type": "string"
+            },
+            "cupom": {
+              "type": "string"
+            },
+            "selo": {
+              "type": "string"
+            },
+            "destaque": {
+              "type": "boolean"
+            },
+            "ativo": {
+              "type": "boolean"
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "excluir_oferta",
+        "title": "Excluir oferta",
+        "description": "Exclui definitivamente um anúncio pelo id. Requer conta de administrador do app.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "ID da oferta a excluir."
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "listar_cupons",
+        "title": "Listar cupons",
+        "description": "Lista os cupons e promoções cadastrados, opcionalmente de um parceiro específico.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "patrocinador_id": {
+              "type": "string",
+              "description": "Filtra cupons de um parceiro."
+            },
+            "apenas_ativos": {
+              "type": "boolean",
+              "description": "Padrão true."
+            },
+            "limite": {
+              "type": "integer",
+              "description": "Máximo retornado (padrão 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "listar_parceiros",
+        "title": "Listar parceiros",
+        "description": "Lista os parceiros/patrocinadores cadastrados, com id, nome, link e cliques.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "apenas_ativos": {
+              "type": "boolean",
+              "description": "Padrão true."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
